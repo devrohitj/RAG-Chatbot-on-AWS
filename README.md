@@ -1,6 +1,6 @@
 # RAG Chatbot on AWS
 
-**Live demo:** https://devrohitj.github.io/RAG-Chatbot-on-AWS/ (API key available on request)
+**Live demo:** https://devrohitj.github.io/RAG-Chatbot-on-AWS/
 
 A chatbot that answers questions over your own documents, built on managed AWS services with cost guardrails. Answers are grounded in retrieved context and returned with source documents.
 
