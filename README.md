@@ -102,8 +102,3 @@ Figures are estimates for light demo use; check current AWS pricing before relyi
 - **Bedrock Guardrails** for content filtering and PII redaction.
 - **Observability.** Structured logging, CloudWatch alarms on errors and latency, and per-request token usage tracking.
 - **Infrastructure as code** (CDK or Terraform) and a CI pipeline for deployment.
-
-## Notes
-
-- Never commit credentials. Add `package/`, `function.zip` and any `.env` file to `.gitignore`.
-- Use only documents you are allowed to index; avoid personal or confidential files in a public demo.
