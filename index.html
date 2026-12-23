@@ -100,6 +100,15 @@
   }
   .mini:hover { background: var(--chip); color: var(--ink); }
 
+  details.passages { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  details.passages summary { cursor: pointer; font-size: 13px; color: var(--muted); user-select: none; }
+  details.passages summary:hover { color: var(--ink); }
+  .passage { margin-top: 8px; padding: 9px 11px; background: var(--chip); border-radius: 10px; font-size: 13px; }
+  .passage .ph { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 5px; font-size: 12px; color: var(--muted); }
+  .passage .ph b { color: var(--ink); }
+  .passage .pt { white-space: pre-wrap; line-height: 1.5; }
+  .passage .more { border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 12px; padding: 0; margin-top: 4px; }
+
   .typing span {
     display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%;
     background: var(--muted); animation: blink 1.2s infinite ease-in-out;
@@ -288,7 +297,47 @@
     };
     actions.appendChild(copy);
     meta.appendChild(actions);
+
+    if (data.usage && data.usage.input_tokens != null) {
+      var tk = document.createElement("span"); tk.className = "chip";
+      tk.textContent = data.usage.input_tokens + " in / " + (data.usage.output_tokens || 0) + " out tokens";
+      meta.insertBefore(tk, actions);
+    }
     bubble.appendChild(meta);
+
+    if (data.passages && data.passages.length) {
+      var det = document.createElement("details"); det.className = "passages";
+      var sum = document.createElement("summary");
+      sum.textContent = "Show retrieved passages (" + data.passages.length + ")";
+      det.appendChild(sum);
+      data.passages.forEach(function (p, i) {
+        var card = document.createElement("div"); card.className = "passage";
+        var head = document.createElement("div"); head.className = "ph";
+        var name = document.createElement("b"); name.textContent = "#" + (i + 1) + "  " + p.doc;
+        var cid = document.createElement("span"); cid.textContent = "chunk " + p.chunk_id;
+        var sim = document.createElement("span");
+        sim.textContent = "match " + Math.max(0, Math.round((1 - p.distance) * 100)) + "%";
+        head.appendChild(name); head.appendChild(cid); head.appendChild(sim);
+
+        var full = String(p.text || "").replace(/\s+/g, " ").trim();
+        var short = full.length > 380 ? full.slice(0, 380) + "..." : full;
+        var body = document.createElement("div"); body.className = "pt"; body.textContent = short;
+        card.appendChild(head); card.appendChild(body);
+
+        if (full.length > 380) {
+          var more = document.createElement("button"); more.className = "more"; more.textContent = "Show more";
+          var open = false;
+          more.onclick = function () {
+            open = !open;
+            body.textContent = open ? full : short;
+            more.textContent = open ? "Show less" : "Show more";
+          };
+          card.appendChild(more);
+        }
+        det.appendChild(card);
+      });
+      bubble.appendChild(det);
+    }
     scrollDown();
   }
   function fillError(row, message, question) {
