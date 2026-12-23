@@ -2,7 +2,7 @@
 
 **Live demo:** https://devrohitj.github.io/RAG-Chatbot-on-AWS/ (API key available on request)
 
-![Chat answering a question with its retrieved passages](chat-passages.PNG)
+![Chat answering a question with its retrieved passages](chat-passages.png)
 
 A chatbot that answers questions over your own documents, built on managed AWS services with security and cost guardrails. Each answer is grounded in retrieved passages, which the UI shows alongside the answer.
 
