@@ -1,0 +1,110 @@
+[
+  {
+    "question": "What are the five questions that define a sovereign workload?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "who can reach it",
+    "keywords": ["locality", "access control", "continuity", "portability", "transparency"]
+  },
+  {
+    "question": "Which pillars of the Well-Architected Framework does the Digital Sovereignty Lens cover?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "four of the six pillars",
+    "keywords": ["operational excellence", "security", "reliability", "performance efficiency"]
+  },
+  {
+    "question": "What are the four recurring themes of digital sovereignty?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "operator access restriction",
+    "keywords": ["data residency", "operator access", "resiliency", "independence"]
+  },
+  {
+    "question": "How many design principles does the lens add?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "seven design principles",
+    "keywords": ["seven", "7"]
+  },
+  {
+    "question": "What disaster recovery strategies does the lens mention?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "pilot light",
+    "keywords": ["backup and restore", "pilot light", "warm standby", "multi-site"]
+  },
+  {
+    "question": "What is the difference between data residency and data sovereignty?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "data sovereignty: refers to data being subject",
+    "keywords": ["jurisdiction", "laws"]
+  },
+  {
+    "question": "What does zero operator access mean?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "zero operator access is a design principle",
+    "keywords": ["operator", "customer data"]
+  },
+  {
+    "question": "Which AWS service validates IAM policies and finds resources shared with external entities?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "access analyzer",
+    "keywords": ["access analyzer"]
+  },
+  {
+    "question": "How does CloudFormation Guard help with sovereignty compliance?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "cloudformation guard",
+    "keywords": ["validate", "templates", "compliance"]
+  },
+  {
+    "question": "Which open technology based AWS services does the lens list for portability?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "amazon msk",
+    "keywords": ["eks", "msk", "rds", "opensearch"]
+  },
+  {
+    "question": "Does the lens give best practices for the cost optimization and sustainability pillars?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "cost optimization and sustainability",
+    "keywords": ["not", "existing"]
+  },
+  {
+    "question": "When was the Digital Sovereignty Lens released?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "2026",
+    "keywords": ["2026"]
+  },
+  {
+    "question": "What does third-party risk management mean for sovereign workloads?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "third-party risk management",
+    "keywords": ["vendors", "residency"]
+  },
+  {
+    "question": "What is best practice DSREL01-BP02 about?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "dsrel01-bp02",
+    "keywords": ["recovery sites", "sovereignty"]
+  },
+  {
+    "question": "Which best practice covers classifying data with sovereignty attributes?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "dssec06-bp01",
+    "keywords": ["dssec06", "classify"]
+  },
+  {
+    "question": "How can a strict data residency requirement conflict with disaster recovery?",
+    "expected_doc": "sovereignty",
+    "expected_passage": "strict locality mandate",
+    "keywords": ["recovery", "jurisdiction"]
+  },
+  {
+    "question": "What is the capital of France?",
+    "expected_doc": null
+  },
+  {
+    "question": "How much does AWS KMS cost per key per month?",
+    "expected_doc": null
+  },
+  {
+    "question": "Who won the 2018 football world cup?",
+    "expected_doc": null
+  }
+]
