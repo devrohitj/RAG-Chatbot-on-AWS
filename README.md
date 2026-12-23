@@ -1,5 +1,7 @@
 # RAG Chatbot on AWS
 
+Helps a team find answers in long policy and compliance documents without reading hundreds of pages. Every answer shows the passages it came from, so users can verify it.
+
 **Live demo:** https://devrohitj.github.io/RAG-Chatbot-on-AWS/ (API key required)
 
 ![Chat answering a question with its retrieved passages](chat-passages.png)
