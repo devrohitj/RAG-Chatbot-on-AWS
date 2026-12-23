@@ -79,6 +79,7 @@ evaluation/            saved results from each configuration tested
 
    Zip the contents, upload to a Python 3.12 / x86_64 Lambda function with 512 MB memory and a 30 second timeout, set the environment variables `DB_HOST`, `DB_PASSWORD`, `MODEL_ID`, `API_KEY` and optionally `TOP_K`, and create a Function URL with CORS limited to your site's origin and the headers `content-type` and `x-api-key`.
 7. **Open `index.html`**, enter the API key and ask a question.
+8. Tests: pytest (28 unit tests, run on every push with GitHub Actions)![tests](https://github.com/devrohitj/RAG-Chatbot-on-AWS/actions/workflows/tests.yml/badge.svg)
 
 ## Security and IAM
 
