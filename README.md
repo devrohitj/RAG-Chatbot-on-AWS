@@ -118,6 +118,7 @@ Most input tokens come from the retrieved chunks, so `top_k` and chunk size set 
 - Lambda runs outside the VPC, so there is no NAT Gateway charge.
 - Questions are length-capped and responses are token-capped.
 - RDS is the only component that bills by the hour. Stop the instance when not in use (AWS restarts a stopped instance after 7 days).
+- Monitoring: CloudWatch alarms on Lambda errors and 5xx responses, with email alerts.
 
 Estimates for light demo use; check current AWS pricing:
 
@@ -170,5 +171,4 @@ A failure is labelled a retrieval miss (the passage was not retrieved) or a gene
 - **Better retrieval.** Hybrid keyword plus vector search, reranking, an HNSW index on the `embedding` column and structure-aware chunking (headings and page numbers).
 - **Better evaluation.** A larger question set, an LLM-based or human answer grader, and tracking results over time.
 - **Bedrock Guardrails** for content filtering and PII redaction.
-- **Observability.** CloudWatch alarms on errors and latency, and cost tracking per request from the logged token counts.
 - **Infrastructure as code** (CDK or Terraform) and a CI pipeline for deployment.
